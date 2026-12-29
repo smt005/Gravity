@@ -15,13 +15,13 @@
 #include "Windows/AlgorithmWindow.h"
 #include "Windows/BottomPanel.h"
 #include "Windows/RenderWindow.h"
-#include "Windows/GuiStyle.h"
+#include <GuiWindow/GuiStyle.h>
 #include "Render/GravityRender.h"
 #include <Common/JsonHelper.h>
 #include "Tests/Test.h"
 #include <Logs.h>
 
-Engine::Program::Uptr instanceProgram = Engine::Program::MakeProgram<Gravity>();
+//Engine::Program::Uptr instanceProgram = Engine::Program::MakeProgram<Gravity>();
 
 bool Gravity::InitFileManagers(std::string_view params)
 {

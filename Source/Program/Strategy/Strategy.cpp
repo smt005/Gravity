@@ -14,7 +14,7 @@
 #include "../Gravity/Cameras/GravityCameras.h"
 #include <MyJson.h>
 
-Engine::Program::Uptr instanceProgram = Engine::Program::MakeProgram<Strategy>();
+//Engine::Program::Uptr instanceProgram = Engine::Program::MakeProgram<Strategy>();
 
 bool Strategy::InitFileManagers(std::string_view params)
 {

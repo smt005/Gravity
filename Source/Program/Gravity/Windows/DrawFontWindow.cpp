@@ -33,8 +33,8 @@ DrawFontWindow::DrawFontWindow(std::string_view name)
 	auto fsDir = Engine::FileManager::Get("base").GetRoot() / "Fonts";
 	std::string dir = fsDir.string();
 
-	for (auto& font : fonts) {
-		std::string fontStr = font.string();
+	for (auto& fontIt : fonts) {
+		std::string fontStr = fontIt.string();
 		auto font = fontStr.substr(dir.size() + 1, fontStr.size() - (dir.size() + 1));
 		_bufferFonts.emplace_back(font);
 	}
