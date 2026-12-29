@@ -5,6 +5,8 @@
 
 namespace Examples
 {
+	void OneNeuronWindow();
+
 	class OneNeuron
 	{
 	public:
