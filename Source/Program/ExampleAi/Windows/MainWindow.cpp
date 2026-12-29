@@ -6,6 +6,7 @@
 #include <Logs.h>
 
 #include "../Examples/OneNeuron.h"
+#include "../Examples/OneNeuronWeights.h"
 
 namespace AiWindows
 {
@@ -26,6 +27,6 @@ namespace AiWindows
 
 	void MainWindow::Render()
 	{
-		Examples::OneNeuronWindow();
+		Examples::OneNeuronWeightsWindow();
 	}
 }

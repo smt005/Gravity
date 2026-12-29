@@ -6,6 +6,7 @@
 #include <GuiWindow/GuiStyle.h>
 #include <GuiWindow/GuiWindows.h>
 #include <Callback/VirtualKey.h>
+#include <Draw/Draw.h>
 #include <Logs.h>
 
 #include "Windows/MainWindow.h"
@@ -30,7 +31,9 @@ bool ExampleAi::Init(std::string_view params)
 void ExampleAi::OnClose() {}
 void ExampleAi::Update(double deltaTime) {}
 void ExampleAi::OnResize() {}
-void ExampleAi::Draw() {}
+void ExampleAi::Draw() {
+	Engine::Draw::ClearColor();
+}
 
 void ExampleAi::InitCallback()
 {
