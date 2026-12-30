@@ -2,6 +2,7 @@
 #pragma once
 
 #include <vector>
+#include <Common/Common.h>
 
 namespace Examples
 {
@@ -10,15 +11,17 @@ namespace Examples
 	class OneNeuronWeights
 	{
 	public:
-		using Sample = std::vector<std::vector<double>>;
+		inline static double False = 0.1;
+		inline static double True = 1.0;
+
+		using Sample = std::vector<double>;
 		struct Example
 		{
-			Sample values = {
-							{ 0.0, 0.0, 0.0, 0.0, 0.0 },
-							{ 0.0, 0.0, 0.0, 0.0, 0.0 },
-							{ 0.0, 0.0, 0.0, 0.0, 0.0 },
-							{ 0.0, 0.0, 0.0, 0.0, 0.0 },
-							{ 0.0, 0.0, 0.0, 0.0, 0.0 } };
+			Sample values = { False, False, False, False, False,
+								False, False, False, False, False,
+								False, False, False, False, False,
+								False, False, False, False, False,
+								False, False, False, False, False };
 			double category = 0;	//	{0.f, 1.f} горизоньально, вертикально
 		};
 	
@@ -31,23 +34,29 @@ namespace Examples
 			Neuron()
 			{
 				weights.resize(25, 0.0);
+
+				for (int i = 0; i < weights.size(); ++i) {
+					weights[i] = Engine::Random(-1.0, 1.0);
+				}
+
+				bias = Engine::Random(-1.0, 1.0);
 			}
 		};
 
 	public:
 		OneNeuronWeights();
 		void Train(const std::vector<Example>& examples);
-		void Tests(const std::vector<Example>& examples);
-		std::vector<Examples::OneNeuronWeights::Example> GenerateTests(float middleValue, float minValue, float maxValue, size_t countExamples);
+		double Tests(const Example& example);
+		void PrintWeight();
 
 	private:
 		double Sigmoid(double value);
 		double Test(const Example& example);
-		double ChangeWeight(const Example& example);
+		void ChangeWeight(const Example& example);
 		void Training(const std::vector<Example>& examples);
 
-	private:
+	public:
 		Neuron _neuron;
-		double lRate = 0.001f;
+		double lRate = 0.0001f;
 	};
 }

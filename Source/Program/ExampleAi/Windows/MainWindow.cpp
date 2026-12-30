@@ -20,13 +20,15 @@ namespace AiWindows
 	{
 		using namespace Engine;
 
-		const auto size = ImGui::GetWindowSize();
-		const ImVec2 pos = { ScreenParams::Width() / 2.f - size.x, ScreenParams::Height() / 2.f - size.y };
+		//const auto size = ImGui::GetWindowSize();
+		//const ImVec2 pos = { ScreenParams::Width() / 2.f - size.x, ScreenParams::Height() / 2.f - size.y };
+		const ImVec2 pos(100.f, 100.f);
 		ImGui::SetWindowPos(pos);
 	}
 
 	void MainWindow::Render()
 	{
+		//Examples::OneNeuronWindow();
 		Examples::OneNeuronWeightsWindow();
 	}
 }
